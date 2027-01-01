@@ -8,7 +8,7 @@
 # ------------------------------------------------------------------------------
 # Stage 1: deps — Install dependencies deterministically
 # ------------------------------------------------------------------------------
-FROM node:22-alpine AS deps
+FROM node:26-alpine AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
@@ -22,7 +22,7 @@ RUN if [ -f package-lock.json ]; then \
 # ------------------------------------------------------------------------------
 # Stage 2: builder — Build standalone Next.js production bundle
 # ------------------------------------------------------------------------------
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
@@ -52,7 +52,7 @@ RUN mkdir -p public && npm run build
 # ------------------------------------------------------------------------------
 # Stage 3: runner — Minimal hardened runtime image (non-root, RO-FS ready)
 # ------------------------------------------------------------------------------
-FROM node:22-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production \
