@@ -1,8 +1,8 @@
 locals {
-  name_prefix               = var.environment == "prod" ? var.service_name : "${var.service_name}-${var.environment}"
-  resend_secret_id          = var.environment == "prod" ? "resend-api-key" : "${var.environment}-resend-api-key"
-  turnstile_secret_id       = var.environment == "prod" ? "turnstile-secret-key" : "${var.environment}-turnstile-secret-key"
-  leads_webhook_secret_id   = var.environment == "prod" ? "leads-webhook-secret" : "${var.environment}-leads-webhook-secret"
+  name_prefix             = var.environment == "prod" ? var.service_name : "${var.service_name}-${var.environment}"
+  resend_secret_id        = var.environment == "prod" ? "resend-api-key" : "${var.environment}-resend-api-key"
+  turnstile_secret_id     = var.environment == "prod" ? "turnstile-secret-key" : "${var.environment}-turnstile-secret-key"
+  leads_webhook_secret_id = var.environment == "prod" ? "leads-webhook-secret" : "${var.environment}-leads-webhook-secret"
 
   required_apis = toset([
     "run.googleapis.com",
@@ -98,11 +98,11 @@ module "artifact_registry" {
 module "iam_wif" {
   source = "./modules/iam_wif"
 
-  project_id                       = var.project_id
-  name_prefix                      = local.name_prefix
-  github_repository                = var.github_repository
-  artifact_registry_location       = var.region
-  artifact_registry_repository_id  = module.artifact_registry.repository_id
+  project_id                      = var.project_id
+  name_prefix                     = local.name_prefix
+  github_repository               = var.github_repository
+  artifact_registry_location      = var.region
+  artifact_registry_repository_id = module.artifact_registry.repository_id
   secret_ids = [
     google_secret_manager_secret.resend_api_key.secret_id,
     google_secret_manager_secret.turnstile_secret_key.secret_id,
@@ -127,14 +127,14 @@ module "cloud_run" {
   max_instances                 = var.max_instances
 
   plain_env_vars = {
-    NODE_ENV                      = "production"
-    NEXT_TELEMETRY_DISABLED       = "1"
-    APP_VERSION                   = var.image_tag
-    NEXT_PUBLIC_SITE_URL          = var.site_url
-    ALLOWED_ORIGINS               = var.allowed_origins
-    CONTACT_FROM_EMAIL            = var.contact_from_email
-    CONTACT_TO_EMAIL              = var.contact_to_email
-    LEADS_WEBHOOK_URL             = var.leads_webhook_url
+    NODE_ENV                       = "production"
+    NEXT_TELEMETRY_DISABLED        = "1"
+    APP_VERSION                    = var.image_tag
+    NEXT_PUBLIC_SITE_URL           = var.site_url
+    ALLOWED_ORIGINS                = var.allowed_origins
+    CONTACT_FROM_EMAIL             = var.contact_from_email
+    CONTACT_TO_EMAIL               = var.contact_to_email
+    LEADS_WEBHOOK_URL              = var.leads_webhook_url
     NEXT_PUBLIC_TURNSTILE_SITE_KEY = var.turnstile_site_key
   }
 
