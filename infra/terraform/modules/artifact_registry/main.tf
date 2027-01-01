@@ -1,4 +1,5 @@
 resource "google_artifact_registry_repository" "docker" {
+  # checkov:skip=CKV_GCP_84:Google-managed AES-256 encryption used to maintain $0/month Free Tier TCO
   project                = var.project_id
   location               = var.region
   repository_id          = var.repository_id

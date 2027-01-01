@@ -33,6 +33,7 @@ resource "google_iam_workload_identity_pool" "github" {
 }
 
 resource "google_iam_workload_identity_pool_provider" "github_oidc" {
+  # checkov:skip=CKV_GCP_125:Strict repository trust enforced via attribute.repository condition and principalSet
   project                            = var.project_id
   workload_identity_pool_id          = google_iam_workload_identity_pool.github.workload_identity_pool_id
   workload_identity_pool_provider_id = "github-oidc"

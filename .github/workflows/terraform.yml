@@ -33,7 +33,7 @@ env:
 
 jobs:
   plan:
-    name: Terraform Plan (${{ env.TF_ENV }})
+    name: Terraform Plan (${{ github.event.inputs.environment || 'prod' }})
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -93,7 +93,7 @@ jobs:
             });
 
   apply:
-    name: Terraform Apply (${{ env.TF_ENV }})
+    name: Terraform Apply (${{ github.event.inputs.environment || 'prod' }})
     needs: plan
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
