@@ -9,8 +9,8 @@ terraform {
   }
 
   # Uncomment and configure after bootstrapping the GCS state bucket:
-  # backend "gcs" {
-  #   bucket = "REPLACE_WITH_PROJECT_ID-tfstate"
-  #   prefix = "moyeda-studio/terraform.tfstate"
-  # }
+  backend "gcs" {
+    bucket = "moyeda-project-tfstate"
+    prefix = "moyeda-studio/terraform.tfstate"
+  }
 }

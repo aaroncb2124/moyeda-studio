@@ -28,7 +28,7 @@ resource "google_service_account" "runtime" {
 resource "google_iam_workload_identity_pool" "github" {
   project                   = var.project_id
   workload_identity_pool_id = local.wif_pool_id
-  display_name              = "GitHub Actions Pool (${var.name_prefix})"
+  display_name              = substr("GH Pool (${var.name_prefix})", 0, 32)
   description               = "OIDC identity pool restricted to ${var.github_repository}."
 }
 
