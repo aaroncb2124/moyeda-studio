@@ -141,20 +141,20 @@ export function EstimatorSection({ selectedService }: EstimatorSectionProps) {
   return (
     <section
       id="cotizar"
-      className="scroll-mt-24 border-t editorial-hairline-dark bg-obsidian py-24 text-chalk lg:py-32"
+      className="scroll-mt-24 overflow-x-clip border-t editorial-hairline-dark bg-obsidian py-20 text-chalk sm:py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid gap-12 lg:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left architectural summary panel */}
-          <div className="flex flex-col justify-between lg:col-span-5">
-            <div>
+          <div className="min-w-0 flex flex-col justify-between lg:col-span-5">
+            <div className="min-w-0">
               <div className="mb-4 flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-bronze-light" aria-hidden="true" />
-                <p className="text-[11px] font-semibold tracking-[0.26em] text-bronze-light uppercase">
+                <span className="h-[1px] w-8 shrink-0 bg-bronze-light" aria-hidden="true" />
+                <p className="text-[11px] font-semibold tracking-[0.22em] text-bronze-light uppercase sm:tracking-[0.26em]">
                   {t.estimator.eyebrow}
                 </p>
               </div>
-              <h2 className="font-serif text-4xl font-light leading-[1.08] text-chalk sm:text-5xl">
+              <h2 className="font-serif text-3xl font-light leading-[1.08] text-chalk sm:text-5xl">
                 {t.estimator.headline}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-chalk/75">
@@ -162,48 +162,48 @@ export function EstimatorSection({ selectedService }: EstimatorSectionProps) {
               </p>
 
               {/* Live Orientative Summary Card */}
-              <div className="mt-10 border editorial-hairline-dark bg-graphite p-7">
-                <div className="flex items-center justify-between border-b editorial-hairline-dark pb-4">
-                  <span className="text-[11px] font-semibold tracking-[0.22em] text-bronze-light uppercase">
+              <div className="mt-8 border editorial-hairline-dark bg-graphite p-5 sm:mt-10 sm:p-7">
+                <div className="flex items-center justify-between gap-2 border-b editorial-hairline-dark pb-4">
+                  <span className="text-[11px] font-semibold tracking-[0.18em] text-bronze-light uppercase sm:tracking-[0.22em]">
                     {t.estimator.summaryCardTitle}
                   </span>
-                  <span className="text-xs text-chalk/60">MXN</span>
+                  <span className="shrink-0 text-xs text-chalk/60">MXN</span>
                 </div>
 
-                <p className="mt-5 font-serif text-3xl font-light text-chalk sm:text-4xl">
+                <p className="mt-5 break-words font-serif text-2xl font-light text-chalk sm:text-4xl">
                   {estimate.formattedRangeMxn}
                 </p>
 
-                <dl className="mt-6 grid grid-cols-2 gap-4 border-t editorial-hairline-dark pt-5 text-xs">
-                  <div>
-                    <dt className="text-chalk/55 uppercase tracking-[0.14em]">
+                <dl className="mt-6 grid grid-cols-2 gap-x-3 gap-y-4 border-t editorial-hairline-dark pt-5 text-xs sm:gap-4">
+                  <div className="min-w-0">
+                    <dt className="text-[10px] tracking-[0.12em] text-chalk/55 uppercase sm:text-xs sm:tracking-[0.14em]">
                       {t.estimator.steps.service.slice(3)}
                     </dt>
-                    <dd className="mt-1 font-medium text-chalk">
+                    <dd className="mt-1 break-words font-medium text-chalk">
                       {t.estimator.services[service].label}
                     </dd>
                   </div>
-                  <div>
-                    <dt className="text-chalk/55 uppercase tracking-[0.14em]">
+                  <div className="min-w-0">
+                    <dt className="text-[10px] tracking-[0.12em] text-chalk/55 uppercase sm:text-xs sm:tracking-[0.14em]">
                       {t.estimator.steps.zone.slice(3)}
                     </dt>
-                    <dd className="mt-1 font-medium text-chalk">
+                    <dd className="mt-1 break-words font-medium text-chalk">
                       {t.estimator.zones[zone]}
                     </dd>
                   </div>
-                  <div>
-                    <dt className="text-chalk/55 uppercase tracking-[0.14em]">
+                  <div className="min-w-0">
+                    <dt className="text-[10px] tracking-[0.12em] text-chalk/55 uppercase sm:text-xs sm:tracking-[0.14em]">
                       {t.estimator.areaLabel}
                     </dt>
-                    <dd className="mt-1 font-medium text-chalk">
+                    <dd className="mt-1 break-words font-medium text-chalk">
                       {areaM2} m² · {t.estimator.finishes[finish].label}
                     </dd>
                   </div>
-                  <div>
-                    <dt className="text-chalk/55 uppercase tracking-[0.14em]">
+                  <div className="min-w-0">
+                    <dt className="text-[10px] tracking-[0.12em] text-chalk/55 uppercase sm:text-xs sm:tracking-[0.14em]">
                       {t.estimator.timelineLabel}
                     </dt>
-                    <dd className="mt-1 font-medium text-chalk">
+                    <dd className="mt-1 break-words font-medium text-chalk">
                       {estimate.minWeeks}–{estimate.maxWeeks} {t.estimator.weeksUnit}
                     </dd>
                   </div>
@@ -217,9 +217,9 @@ export function EstimatorSection({ selectedService }: EstimatorSectionProps) {
                   href={whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 flex w-full items-center justify-center gap-2.5 border border-bronze-light/50 bg-obsidian px-5 py-3.5 text-xs font-semibold tracking-[0.18em] text-bronze-light uppercase transition-colors hover:bg-bronze-light hover:text-obsidian"
+                  className="mt-6 flex w-full items-center justify-center gap-2 border border-bronze-light/50 bg-obsidian px-4 py-3.5 text-center text-[11px] font-semibold tracking-[0.14em] text-bronze-light uppercase transition-colors hover:bg-bronze-light hover:text-obsidian sm:gap-2.5 sm:px-5 sm:text-xs sm:tracking-[0.18em]"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{t.estimator.form.whatsappCta}</span>
                 </a>
               </div>
@@ -227,17 +227,17 @@ export function EstimatorSection({ selectedService }: EstimatorSectionProps) {
           </div>
 
           {/* Right interactive 4-step wizard */}
-          <div className="border editorial-hairline bg-chalk p-7 text-obsidian sm:p-10 lg:col-span-7">
+          <div className="min-w-0 border editorial-hairline bg-chalk p-5 text-obsidian sm:p-10 lg:col-span-7">
             {/* Step indicator bar */}
-            <div className="flex items-center justify-between border-b editorial-hairline pb-5">
-              <span className="text-xs font-semibold tracking-[0.2em] text-bronze-dark uppercase">
+            <div className="flex items-center justify-between gap-3 border-b editorial-hairline pb-4 sm:pb-5">
+              <span className="whitespace-nowrap text-[11px] font-semibold tracking-[0.16em] text-bronze-dark uppercase sm:text-xs sm:tracking-[0.2em]">
                 {t.estimator.stepLabel} 0{step} {t.estimator.of} 04
               </span>
-              <div className="flex gap-1.5" aria-hidden="true">
+              <div className="flex shrink-0 gap-1.5" aria-hidden="true">
                 {[1, 2, 3, 4].map((n) => (
                   <span
                     key={n}
-                    className={`h-1 w-8 transition-colors ${
+                    className={`h-1 w-5 transition-colors sm:w-8 ${
                       n <= step ? "bg-obsidian" : "bg-obsidian/15"
                     }`}
                   />
@@ -358,14 +358,14 @@ export function EstimatorSection({ selectedService }: EstimatorSectionProps) {
                     </h3>
 
                     <div>
-                      <div className="flex items-baseline justify-between">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <label
                           htmlFor="area-range"
-                          className="text-xs font-semibold tracking-[0.18em] text-stone-muted uppercase"
+                          className="text-xs font-semibold tracking-[0.16em] text-stone-muted uppercase sm:tracking-[0.18em]"
                         >
                           {t.estimator.areaLabel}
                         </label>
-                        <span className="font-serif text-3xl text-obsidian">
+                        <span className="font-serif text-2xl text-obsidian sm:text-3xl">
                           {areaM2} m²
                         </span>
                       </div>
@@ -426,10 +426,7 @@ export function EstimatorSection({ selectedService }: EstimatorSectionProps) {
                     </h3>
 
                     {/* Honeypot field — invisible to humans, traps automated bots */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
-                    >
+                    <div aria-hidden="true" className="sr-only">
                       <label htmlFor="contact-website">Website</label>
                       <input
                         id="contact-website"
@@ -540,28 +537,30 @@ export function EstimatorSection({ selectedService }: EstimatorSectionProps) {
                       </div>
                     )}
 
-                    <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
                       <button
                         type="button"
                         onClick={() => setStep(3)}
-                        className="inline-flex cursor-pointer items-center justify-center gap-2 border border-obsidian/20 px-5 py-3.5 text-xs font-semibold tracking-[0.18em] text-obsidian uppercase hover:border-obsidian"
+                        className="inline-flex w-full cursor-pointer items-center justify-center gap-2 border border-obsidian/20 px-5 py-3.5 text-center text-[11px] font-semibold tracking-[0.16em] text-obsidian uppercase hover:border-obsidian sm:w-auto sm:text-xs sm:tracking-[0.18em]"
                       >
-                        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                        {t.estimator.prev}
+                        <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>{t.estimator.prev}</span>
                       </button>
 
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="inline-flex cursor-pointer items-center justify-center gap-2 bg-obsidian px-7 py-3.5 text-xs font-semibold tracking-[0.18em] text-chalk uppercase transition-colors hover:bg-bronze-dark disabled:cursor-not-allowed disabled:opacity-60"
+                        className="inline-flex w-full cursor-pointer items-center justify-center gap-2 bg-obsidian px-5 py-3.5 text-center text-[11px] font-semibold tracking-[0.14em] text-chalk uppercase transition-colors hover:bg-bronze-dark disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-7 sm:text-xs sm:tracking-[0.18em]"
                       >
-                        <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                        {submitting ? t.estimator.form.submitting : t.estimator.form.submit}
+                        <Send className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>
+                          {submitting ? t.estimator.form.submitting : t.estimator.form.submit}
+                        </span>
                       </button>
                     </div>
 
-                    <p className="flex items-center gap-2 pt-2 text-[11px] text-stone-muted">
-                      <ShieldCheck className="h-4 w-4 shrink-0 text-bronze-dark" aria-hidden="true" />
+                    <p className="flex items-start gap-2 pt-2 text-[11px] leading-relaxed text-stone-muted">
+                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-bronze-dark" aria-hidden="true" />
                       <span>{t.estimator.form.securityNote}</span>
                     </p>
                   </form>
@@ -569,24 +568,24 @@ export function EstimatorSection({ selectedService }: EstimatorSectionProps) {
 
                 {/* Navigation footer for Steps 1–3 */}
                 {step < 4 && (
-                  <div className="mt-10 flex items-center justify-between border-t editorial-hairline pt-6">
+                  <div className="mt-8 flex flex-col-reverse gap-3 border-t editorial-hairline pt-6 sm:mt-10 sm:flex-row sm:items-center sm:justify-between">
                     <button
                       type="button"
                       onClick={() => setStep((s) => (s > 1 ? ((s - 1) as 1 | 2 | 3 | 4) : 1))}
                       disabled={step === 1}
-                      className="inline-flex cursor-pointer items-center gap-2 border border-obsidian/20 px-5 py-3 text-xs font-semibold tracking-[0.18em] text-obsidian uppercase transition-colors hover:border-obsidian disabled:cursor-not-allowed disabled:opacity-35"
+                      className="inline-flex w-full cursor-pointer items-center justify-center gap-2 border border-obsidian/20 px-5 py-3.5 text-[11px] font-semibold tracking-[0.16em] text-obsidian uppercase transition-colors hover:border-obsidian disabled:cursor-not-allowed disabled:opacity-35 sm:w-auto sm:py-3 sm:text-xs sm:tracking-[0.18em]"
                     >
-                      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                      {t.estimator.prev}
+                      <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>{t.estimator.prev}</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setStep((s) => (s < 4 ? ((s + 1) as 1 | 2 | 3 | 4) : 4))}
-                      className="inline-flex cursor-pointer items-center gap-2 bg-obsidian px-7 py-3 text-xs font-semibold tracking-[0.18em] text-chalk uppercase transition-colors hover:bg-bronze-dark"
+                      className="inline-flex w-full cursor-pointer items-center justify-center gap-2 bg-obsidian px-6 py-3.5 text-[11px] font-semibold tracking-[0.16em] text-chalk uppercase transition-colors hover:bg-bronze-dark sm:w-auto sm:px-7 sm:py-3 sm:text-xs sm:tracking-[0.18em]"
                     >
-                      {t.estimator.next}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      <span>{t.estimator.next}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </button>
                   </div>
                 )}
