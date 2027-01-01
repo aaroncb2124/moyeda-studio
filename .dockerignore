@@ -1,0 +1,28 @@
+# Dependencies & build artifacts
+node_modules
+.next
+out
+coverage
+
+# Version control & CI/CD
+.git
+.gitignore
+.github
+
+# Infrastructure & documentation
+infra
+docs
+tests
+*.md
+
+# Secrets & local environment files
+.env*
+!.env.example
+
+# IDE, OS & logs
+.vscode
+.idea
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

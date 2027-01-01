@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-travertine: #f6f3ee;
+  --color-sand: #eae4da;
+  --color-chalk: #fdfbf8;
+  --color-obsidian: #141414;
+  --color-graphite: #1e1e1e;
+  --color-charcoal: #2c2a27;
+  --color-bronze: #9c856b;
+  --color-bronze-dark: #7d6850;
+  --color-bronze-light: #c8b39a;
+  --color-stone-muted: #6b655d;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f6f3ee;
+    color: #141414;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f6f3ee;
+    color: #141414;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #9c856b;
+    color: #fdfbf8;
+  }
+}
+
+.editorial-hairline {
+  border-color: rgba(20, 20, 20, 0.12);
+}
+
+.editorial-hairline-dark {
+  border-color: rgba(246, 243, 238, 0.14);
+}
